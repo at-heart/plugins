@@ -1,7 +1,7 @@
 #!/bin/sh
 # Fails when the Claude and the Agent Plugins manifests disagree: scripts/check-manifests.sh
 set -eu
-cd "$(dirname "$0")/../at-heart"
+cd "$(dirname "$0")/../atheart"
 
 compare() {
   if [ "$2" != "$3" ]; then

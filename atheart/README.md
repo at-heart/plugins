@@ -22,7 +22,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add at-heart/plugins
-/plugin install atheart@at-heart
+/plugin install atheart@atheart
 ```
 
 Then ask, for example:
@@ -34,7 +34,7 @@ Then ask, for example:
 
 ## Data
 
-Your questions go to your assistant as usual. To answer them it calls At Heart's server at `https://atheart.co/api/mcp` with the name or the review you asked about, and At Heart sends back the matching colleagues or reviews, which become part of your conversation with the assistant. For a review that can include what named colleagues wrote and scored in their feedback. The plugin stores nothing itself and sends nothing anywhere else.
+Your questions go to your assistant as usual. To answer them it calls At Heart's server at `https://atheart.co/mcp` with the name or the review you asked about, and At Heart sends back the matching colleagues or reviews, which become part of your conversation with the assistant. For a review that can include what named colleagues wrote and scored in their feedback. The plugin stores nothing itself and sends nothing anywhere else.
 
 Access ends when you disconnect At Heart in your assistant, when you sign out of At Heart, or when you leave the organization. See At Heart's [privacy policy](https://atheart.co/privacy).
 

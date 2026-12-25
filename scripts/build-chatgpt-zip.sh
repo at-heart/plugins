@@ -5,8 +5,8 @@ cd "$(dirname "$0")/.."
 scripts/check-manifests.sh
 
 mkdir -p dist
-zip="$PWD/dist/atheart-$(jq -er .version at-heart/plugin.json).zip"
+zip="$PWD/dist/atheart-$(jq -er .version atheart/plugin.json).zip"
 rm -f "$zip"
-cd at-heart
+cd atheart
 zip -r -X "$zip" plugin.json mcp.json README.md LICENSE assets skills -x '*.DS_Store'
 echo "$zip"

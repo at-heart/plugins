@@ -3,7 +3,7 @@
   "mcpServers": {
     "atheart": {
       "type": "streamable-http",
-      "url": "https://atheart.co/api/mcp",
+      "url": "https://atheart.co/mcp",
       "extensions": {
         "com.openai": {
           "auth": {
