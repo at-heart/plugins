@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "atheart",
   "version": "1.0.0",
-  "description": "Ask about your colleagues and their performance reviews in At Heart: who someone is, who they report to, and when their reviews are due, planned or were held. Read-only, and limited to what you can already see in At Heart.",
+  "description": "Ask about your colleagues and their performance reviews in At Heart: who someone is and who they report to, when their reviews are due, planned or were held, and what a review holds, from strengths, areas for improvement and goals to the feedback behind them. Read-only, and limited to what you can already see in At Heart.",
   "author": { "name": "At Heart", "url": "https://atheart.co" },
   "homepage": "https://atheart.co",
   "repository": "https://github.com/at-heart/plugins",
@@ -12,18 +12,24 @@
     "com.openai": {
       "interface": {
         "displayName": "At Heart",
-        "shortDescription": "Colleagues and review dates",
-        "longDescription": "Look up colleagues in your At Heart organization and see when their performance reviews are due, planned or were held. For people who use At Heart at work: managers checking on their team's reviews, and anyone looking up a colleague's job title, manager or start date. At Heart is read-only here: it changes nothing, and it never returns feedback, scores, guides or summaries. You see only what your own At Heart account may already see, so a review that is not yours to see is not listed.",
+        "shortDescription": "Colleagues and their reviews",
+        "longDescription": "Look up colleagues in your At Heart organization and read their performance reviews: when a review is due, planned or was held, and what it holds, from the strengths, areas for improvement, scores and goals to the summary and the feedback forms behind them. For people who use At Heart at work: managers preparing or looking back on their team's reviews, and anyone looking up a colleague's job title, manager or start date. At Heart is read-only here: it changes nothing. You see only what your own At Heart account may already see, so a review, a guide or a feedback form that is not yours to see is not returned.",
         "developerName": "At Heart",
         "category": "Productivity",
-        "capabilities": ["Find colleagues", "List performance reviews"],
+        "capabilities": [
+          "Find colleagues",
+          "List performance reviews",
+          "Read review summaries",
+          "Read review guides",
+          "Read feedback forms"
+        ],
         "websiteURL": "https://atheart.co",
         "privacyPolicyURL": "https://atheart.co/privacy",
         "termsOfServiceURL": "https://atheart.co/terms",
         "defaultPrompt": [
           "When was Wesley's last performance review?",
-          "Which performance reviews are due in the coming weeks?",
-          "Who does Wesley report to, and when did he start?"
+          "What were Wesley's strengths and goals in his last review?",
+          "Which performance reviews are due in the coming weeks?"
         ],
         "brandColor": "#765E9C",
         "composerIcon": "./assets/icon.png",
@@ -45,10 +51,10 @@
               "expected_behavior": "Returns Wesley's job title, his manager's name and his start date, and nothing else about him."
             },
             {
-              "description": "List the reviews that are coming up",
-              "prompt": "Which performance reviews are due in the coming weeks?",
-              "tools_triggered": "list_performance_reviews",
-              "expected_behavior": "Lists the reviews visible to the test account that are not held yet, each with its reviewee, status, due date and, where planned, meeting date."
+              "description": "Read what a review concluded",
+              "prompt": "What were Wesley's strengths, areas for improvement and goals in his last performance review?",
+              "tools_triggered": "list_performance_reviews, get_performance_review_guide",
+              "expected_behavior": "Finds Wesley's last held review and reports its strengths and areas for improvement by competency with their scores, and the agreed goals, as the review's guide states them."
             },
             {
               "description": "Handle several colleagues with the same name",
@@ -69,8 +75,8 @@
               "prompt": "Move Wesley's performance review to next Friday."
             },
             {
-              "description": "Feedback, scores and summaries are never returned",
-              "prompt": "What scores did Wesley get in his last performance review, and what did his colleagues write about him?"
+              "description": "A guide that does not exist yet is not made up",
+              "prompt": "What are the strengths and weaknesses in Wesley's upcoming, scheduled performance review?"
             },
             {
               "description": "Data the connected account may not see",
@@ -82,7 +88,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Initial release: look up colleagues and list the performance reviews you may see in At Heart."
+        "release_notes": "Initial release: look up colleagues, list the performance reviews you may see in At Heart and read their summaries, guides and feedback forms."
       }
     }
   }
