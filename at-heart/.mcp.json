@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "atheart": {
+      "type": "http",
+      "url": "https://atheart.co/api/mcp"
+    }
+  }
+}

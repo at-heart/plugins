@@ -1,0 +1,12 @@
+{
+  "name": "at-heart",
+  "description": "Plugins by At Heart",
+  "owner": { "name": "At Heart", "url": "https://atheart.co" },
+  "plugins": [
+    {
+      "name": "atheart",
+      "source": "./at-heart",
+      "description": "Ask about your colleagues and their performance reviews in At Heart."
+    }
+  ]
+}

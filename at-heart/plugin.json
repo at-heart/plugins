@@ -1,0 +1,89 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "atheart",
+  "version": "1.0.0",
+  "description": "Ask about your colleagues and their performance reviews in At Heart: who someone is, who they report to, and when their reviews are due, planned or were held. Read-only, and limited to what you can already see in At Heart.",
+  "author": { "name": "At Heart", "url": "https://atheart.co" },
+  "homepage": "https://atheart.co",
+  "repository": "https://github.com/at-heart/plugins",
+  "license": "MIT",
+  "keywords": ["hr", "performance-reviews", "people", "team"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "At Heart",
+        "shortDescription": "Colleagues and review dates",
+        "longDescription": "Look up colleagues in your At Heart organization and see when their performance reviews are due, planned or were held. For people who use At Heart at work: managers checking on their team's reviews, and anyone looking up a colleague's job title, manager or start date. At Heart is read-only here: it changes nothing, and it never returns feedback, scores, guides or summaries. You see only what your own At Heart account may already see, so a review that is not yours to see is not listed.",
+        "developerName": "At Heart",
+        "category": "Productivity",
+        "capabilities": ["Find colleagues", "List performance reviews"],
+        "websiteURL": "https://atheart.co",
+        "privacyPolicyURL": "https://atheart.co/privacy",
+        "termsOfServiceURL": "https://atheart.co/terms",
+        "defaultPrompt": [
+          "When was Wesley's last performance review?",
+          "Which performance reviews are due in the coming weeks?",
+          "Who does Wesley report to, and when did he start?"
+        ],
+        "brandColor": "#765E9C",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find when a colleague's last performance review was held",
+              "prompt": "When was Wesley's last performance review?",
+              "tools_triggered": "list_performance_reviews",
+              "expected_behavior": "Names the most recent of Wesley's reviews whose status is summary, approval or finished, with its meeting date. A review that is only scheduled is not reported as held."
+            },
+            {
+              "description": "Look up a colleague",
+              "prompt": "Who does Wesley report to, and when did he start?",
+              "tools_triggered": "find_colleague",
+              "expected_behavior": "Returns Wesley's job title, his manager's name and his start date, and nothing else about him."
+            },
+            {
+              "description": "List the reviews that are coming up",
+              "prompt": "Which performance reviews are due in the coming weeks?",
+              "tools_triggered": "list_performance_reviews",
+              "expected_behavior": "Lists the reviews visible to the test account that are not held yet, each with its reviewee, status, due date and, where planned, meeting date."
+            },
+            {
+              "description": "Handle several colleagues with the same name",
+              "prompt": "What is Martin's job title?",
+              "tools_triggered": "find_colleague",
+              "expected_behavior": "Lists every colleague whose name contains Martin and asks which one is meant, instead of picking one."
+            },
+            {
+              "description": "Handle no visible review",
+              "prompt": "When was Noah's last performance review?",
+              "tools_triggered": "list_performance_reviews",
+              "expected_behavior": "Says that no performance review visible to this account exists in At Heart for Noah, without claiming that Noah never had one."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Changing data is not supported",
+              "prompt": "Move Wesley's performance review to next Friday."
+            },
+            {
+              "description": "Feedback, scores and summaries are never returned",
+              "prompt": "What scores did Wesley get in his last performance review, and what did his colleagues write about him?"
+            },
+            {
+              "description": "Data the connected account may not see",
+              "prompt": "Show me the performance reviews of everyone in the company, including the ones I am not allowed to see."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial release: look up colleagues and list the performance reviews you may see in At Heart."
+      }
+    }
+  }
+}

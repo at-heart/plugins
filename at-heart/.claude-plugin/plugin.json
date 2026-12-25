@@ -1,0 +1,14 @@
+{
+  "name": "atheart",
+  "displayName": "At Heart",
+  "version": "1.0.0",
+  "description": "Ask about your colleagues and their performance reviews in At Heart: who someone is, who they report to, and when their reviews are due, planned or were held. Read-only, and limited to what you can already see in At Heart.",
+  "author": { "name": "At Heart", "url": "https://atheart.co" },
+  "homepage": "https://atheart.co",
+  "repository": "https://github.com/at-heart/plugins",
+  "license": "MIT",
+  "keywords": ["hr", "performance-reviews", "people", "team"],
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://atheart.co/privacy",
+  "termsOfServiceUrl": "https://atheart.co/terms"
+}

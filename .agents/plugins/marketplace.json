@@ -1,0 +1,12 @@
+{
+  "name": "at-heart",
+  "interface": { "displayName": "At Heart" },
+  "plugins": [
+    {
+      "name": "atheart",
+      "source": { "source": "local", "path": "./at-heart" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

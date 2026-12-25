@@ -1,0 +1,30 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check that both formats name the same plugin, version and server
+        run: scripts/check-manifests.sh
+
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code@2.1.317
+
+      - name: Validate the marketplace
+        run: claude plugin validate .
+
+      - name: Validate the plugin against the directory's checks
+        run: claude plugin validate ./at-heart --profile directory
+
+      - name: Build the ChatGPT ZIP
+        run: scripts/build-chatgpt-zip.sh
