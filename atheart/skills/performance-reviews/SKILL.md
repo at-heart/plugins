@@ -1,21 +1,31 @@
 ---
 name: performance-reviews
-description: Answer questions about colleagues and their performance reviews in At Heart. Use when the user asks who a colleague is, what their job title is, who they report to or when they started, when someone's performance review is due, planned or was last held, or what a review holds, such as strengths, areas for improvement, scores, goals, the summary or the feedback someone gave.
+description: Answer questions about colleagues and their performance reviews in At Heart. Use when the user asks who a colleague is, what their job title or department is, who they report to, when they started, when their contract ends, when their birthday is or how to reach them, who is on their team, when someone's performance review is due, planned or was last held, or what a review holds, such as strengths, areas for improvement, scores, goals, the summary or the feedback someone gave.
 ---
 
-At Heart is where the user's organization keeps its team and its performance reviews. Its connector has five tools, all read-only. They return what the connected person may see in At Heart and nothing more.
+At Heart is where the user's organization keeps its team and its performance reviews. Its connector has seven tools, all read-only. They return what the connected person's role in At Heart allows and nothing more: an owner or an admin reads every colleague and every review but their own, a manager the people who report to them and those people's reviews.
 
 ## Which tool to use
 
-- `find_colleague` for questions about a person: their job title, who they report to, when they started. It takes a name or a part of one.
-- `list_performance_reviews` for which reviews there are and when: when one is due, when its meeting is planned, when the last one was held. Pass the colleague's name to narrow the list, or leave it out to list every review the person may see. Each review comes with an `id`, which the three tools below take.
+- `get_connected_account` for who is connected: their name, their organization and their role. Call it when an answer depends on whose view this is, such as "my team" or why somebody is missing from a list.
+- `list_colleagues` for questions about people: their job title, department, manager, contact details, start date, contract, salary, birthdate and the rest of what At Heart holds about them. Pass a name or a part of one for one person. Leave the name out for questions over several people, such as whose birthday is next, whose contract ends soon or who reports to someone, and work the answer out from the list.
+- `list_performance_reviews` for which reviews there are and when: when one is due, when its meeting is planned, when the last one was held. Pass the colleague's name to narrow the list, the statuses to list only those, or leave both out to list every review the person may see. Each review comes with an `id`, which the four tools below take.
+- `get_performance_review` for who takes part in a review and how far it is: its manager, the attendees of the meeting, the reviewers and which of them gave feedback or were reminded, the deadlines, and when and by whom each step was taken.
 - `get_performance_review_summary` for what a review concluded: the summary's text, the overall score, the strengths and areas for improvement in short, and the goals that were agreed.
 - `get_performance_review_guide` for the full picture of a review: strengths and areas for improvement with their explanation, scores and quotes from the feedback, how the colleague scored themselves against how others scored them, the scores per competency and over earlier reviews, and the goals.
 - `get_performance_review_feedback` for what one reviewer answered: every statement and open question with its score and written explanation, per reviewer.
 
-A question about what is in a review takes two calls: `list_performance_reviews` with the colleague's name to find the review and its `id`, then one of the three tools. Never ask the user for an id and never show one.
+A question about what is in a review takes two calls: `list_performance_reviews` with the colleague's name to find the review and its `id`, then one of the four tools. Never ask the user for an id and never show one.
 
 Start with the summary for a review that was held, and with the guide when the user asks for more than the summary gives, for scores or for what people said. Use the feedback forms only when the user asks what a particular person answered, or for a review whose guide is not written yet.
+
+## How to present a colleague
+
+- Answer what was asked. A colleague's record holds their salary, address, birthdate, gender and nationality: give those only when the user asks for them, never as part of a general answer about the person.
+- Dates are `YYYY-MM-DD`. A birthday is the month and day of the birthdate; give an age or a birth year only when asked.
+- The salary is the gross monthly salary for a full-time week; `contractHours` are the hours a week the colleague works, and `contractType` is `permanent` or `temporary`.
+- A field that is missing has no value in At Heart. Say that At Heart does not have it, never that the colleague has none.
+- `role` is the colleague's role in At Heart (`owner`, `admin`, `manager` or `employee`), not their job; `jobTitle` is their job.
 
 ## How to read a review's status
 
@@ -50,7 +60,7 @@ An empty list means that no performance review visible to this person exists in 
 
 When a review's summary, guide or feedback comes back as not visible, it either does not exist yet (see the table above) or is not this person's to see. A guide is only for whoever leads the review and for owners and admins; a summary also for the manager of the colleague's team and, once it was sent, for the colleague; feedback forms never for the colleague they are about. Say that it is not visible to them in At Heart, and what the review's status makes likely. Never fill the gap with a guess.
 
-When `find_colleague` returns nothing, say that nobody by that name is visible in At Heart and ask for the full name or another spelling.
+When `list_colleagues` returns nothing for a name, say that nobody by that name is visible in At Heart and ask for the full name or another spelling. A manager only sees the people who report to them, so say that the colleague may exist outside their team.
 
 ## When several people match
 

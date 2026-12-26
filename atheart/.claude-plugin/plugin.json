@@ -2,7 +2,7 @@
   "name": "atheart",
   "displayName": "At Heart",
   "version": "1.0.0",
-  "description": "Ask about your colleagues and their performance reviews in At Heart: who someone is and who they report to, when their reviews are due, planned or were held, and what a review holds, from strengths, areas for improvement and goals to the feedback behind them. Read-only, and limited to what you can already see in At Heart.",
+  "description": "Ask about your colleagues and their performance reviews in At Heart: who someone is, who they report to, their contract, birthday and contact details, when their reviews are due, planned or were held, and what a review holds, from strengths, areas for improvement and goals to the feedback behind them. Read-only, and limited to what your role in At Heart allows.",
   "author": { "name": "At Heart", "url": "https://atheart.co" },
   "homepage": "https://atheart.co",
   "repository": "https://github.com/at-heart/plugins",

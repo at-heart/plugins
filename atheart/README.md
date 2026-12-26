@@ -6,13 +6,14 @@ Ask about your colleagues and their performance reviews in [At Heart](https://at
 
 The plugin connects your assistant to your At Heart account. It can:
 
-- look up a colleague: name, job title, manager and start date;
+- read what At Heart holds about your colleagues: name, contact details, job title, department, manager, start date, contract, salary, birthdate and more;
 - list performance reviews: who a review is about, its status, its due date and its meeting date;
+- read a review's progress: who attends, who was asked for feedback and who gave it, and when each step was taken;
 - read what a review holds: its summary, its guide with the strengths, areas for improvement, scores and goals, and the feedback forms its reviewers submitted.
 
 It reads only: nothing in At Heart is changed.
 
-You see what your own At Heart account may already see. An owner or admin sees the reviews of the organization, a manager those of the people who report to them, and everyone the reviews they lead themselves. A review's guide is for whoever leads it and for owners and admins; its summary also for the reviewee once it was sent to them.
+You see what your role in At Heart allows. An owner or admin sees every colleague and the reviews of the organization, a manager the people who report to them and their reviews, and everyone the reviews they lead themselves. A regular employee does not sign in to At Heart and cannot connect. A review's guide is for whoever leads it and for owners and admins; its summary also for the reviewee once it was sent to them.
 
 ## Use it
 
