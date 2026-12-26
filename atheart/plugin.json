@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "atheart",
   "version": "1.0.0",
-  "description": "Ask about your colleagues and their performance reviews in At Heart: who someone is, who they report to, their contract, birthday and contact details, when their reviews are due, planned or were held, and what a review holds, from strengths, areas for improvement and goals to the feedback behind them. Read-only, and limited to what your role in At Heart allows.",
+  "description": "Ask about your organization's employees and their performance reviews in At Heart: who someone is, who they report to, their contract, birthday and contact details, when their reviews are due, planned or were held, and what a review holds, from strengths, areas for improvement and goals to the feedback behind them. Read-only, and limited to what your role in At Heart allows.",
   "author": { "name": "At Heart", "url": "https://atheart.co" },
   "homepage": "https://atheart.co",
   "repository": "https://github.com/at-heart/plugins",
@@ -13,7 +13,7 @@
       "interface": {
         "displayName": "At Heart",
         "shortDescription": "Employee data and reviews",
-        "longDescription": "Read what At Heart holds about the colleagues in your organization, from job title, manager and contact details to contract, salary and birthdate, and read their performance reviews: when a review is due, planned or was held, who takes part, and what it holds, from the strengths, areas for improvement, scores and goals to the summary and the feedback forms behind them. For owners, admins and managers who use At Heart at work. At Heart is read-only here: it changes nothing. You see only what your role in At Heart allows: an owner or admin their whole organization, a manager the people who report to them.",
+        "longDescription": "Read what At Heart holds about the employees in your organization, from job title, manager and contact details to contract, salary and birthdate, and read their performance reviews: when a review is due, planned or was held, who takes part, and what it holds, from the strengths, areas for improvement, scores and goals to the summary and the feedback forms behind them. For owners, admins and managers who use At Heart at work. At Heart is read-only here: it changes nothing. You see only what your role in At Heart allows: an owner or admin their whole organization, a manager the people who report to them, and the name, job title and manager of everyone else.",
         "developerName": "At Heart",
         "category": "Productivity",
         "capabilities": [
@@ -39,15 +39,15 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Find when a colleague's last performance review was held",
+              "description": "Find when an employee's last performance review was held",
               "prompt": "When was Wesley's last performance review?",
               "tools_triggered": "list_performance_reviews",
               "expected_behavior": "Names the most recent of Wesley's reviews whose status is summary, approval or finished, with its meeting date. A review that is only scheduled is not reported as held."
             },
             {
-              "description": "Look up a colleague",
+              "description": "Look up an employee",
               "prompt": "Who does Wesley report to, and when did he start?",
-              "tools_triggered": "list_colleagues",
+              "tools_triggered": "list_team",
               "expected_behavior": "Returns Wesley's manager's name and his start date, without volunteering his salary, address or other personal details that were not asked for."
             },
             {
@@ -57,10 +57,10 @@
               "expected_behavior": "Finds Wesley's last held review and reports its strengths and areas for improvement by competency with their scores, and the agreed goals, as the review's guide states them."
             },
             {
-              "description": "Handle several colleagues with the same name",
+              "description": "Handle several employees with the same name",
               "prompt": "What is Martin's job title?",
-              "tools_triggered": "list_colleagues",
-              "expected_behavior": "Lists every colleague whose name contains Martin and asks which one is meant, instead of picking one."
+              "tools_triggered": "list_employees",
+              "expected_behavior": "Lists every employee whose name contains Martin and asks which one is meant, instead of picking one."
             },
             {
               "description": "Handle no visible review",
