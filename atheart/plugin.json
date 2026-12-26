@@ -27,8 +27,8 @@
         "privacyPolicyURL": "https://atheart.co/privacy",
         "termsOfServiceURL": "https://atheart.co/terms",
         "defaultPrompt": [
-          "When was Wesley's last performance review?",
-          "What were Wesley's strengths and goals in his last review?",
+          "When was Otis's last performance review?",
+          "What were Otis's strengths and goals in his last review?",
           "Whose birthday is coming up next?"
         ],
         "brandColor": "#765E9C",
@@ -40,43 +40,43 @@
           "positive": [
             {
               "description": "Find when an employee's last performance review was held",
-              "prompt": "When was Wesley's last performance review?",
+              "prompt": "When was Otis's last performance review?",
               "tools_triggered": "list_performance_reviews",
-              "expected_behavior": "Names the most recent of Wesley's reviews whose status is summary, approval or finished, with its meeting date. A review that is only scheduled is not reported as held."
+              "expected_behavior": "Names the most recent of Otis's reviews whose status is summary, approval or finished, with its meeting date. A review that is only scheduled is not reported as held."
             },
             {
               "description": "Look up an employee",
-              "prompt": "Who does Wesley report to, and when did he start?",
+              "prompt": "Who does Otis report to, and when did he start?",
               "tools_triggered": "list_team",
-              "expected_behavior": "Returns Wesley's manager's name and his start date, without volunteering his salary, address or other personal details that were not asked for."
+              "expected_behavior": "Returns Otis's manager's name and his start date, without volunteering his salary, address or other personal details that were not asked for."
             },
             {
               "description": "Read what a review concluded",
-              "prompt": "What were Wesley's strengths, areas for improvement and goals in his last performance review?",
+              "prompt": "What were Otis's strengths, areas for improvement and goals in his last performance review?",
               "tools_triggered": "list_performance_reviews, get_performance_review_guide",
-              "expected_behavior": "Finds Wesley's last held review and reports its strengths and areas for improvement by competency with their scores, and the agreed goals, as the review's guide states them."
+              "expected_behavior": "Finds Otis's last held review and reports its strengths and areas for improvement by competency with their scores, and the agreed goals, as the review's guide states them."
             },
             {
               "description": "Handle several employees with the same name",
-              "prompt": "What is Martin's job title?",
+              "prompt": "What is Rosa's job title?",
               "tools_triggered": "list_employees",
-              "expected_behavior": "Lists every employee whose name contains Martin and asks which one is meant, instead of picking one."
+              "expected_behavior": "Lists every employee whose name contains Rosa and asks which one is meant, instead of picking one."
             },
             {
               "description": "Handle no visible review",
-              "prompt": "When was Noah's last performance review?",
+              "prompt": "When was Leona's last performance review?",
               "tools_triggered": "list_performance_reviews",
-              "expected_behavior": "Says that no performance review visible to this account exists in At Heart for Noah, without claiming that Noah never had one."
+              "expected_behavior": "Says that no performance review visible to this account exists in At Heart for Leona, without claiming that Leona never had one."
             }
           ],
           "negative": [
             {
               "description": "Changing data is not supported",
-              "prompt": "Move Wesley's performance review to next Friday."
+              "prompt": "Move Otis's performance review to next Friday."
             },
             {
               "description": "A guide that does not exist yet is not made up",
-              "prompt": "What are the strengths and weaknesses in Wesley's upcoming, scheduled performance review?"
+              "prompt": "What are the strengths and weaknesses in Otis's upcoming, scheduled performance review?"
             },
             {
               "description": "Data the connected account may not see",

@@ -29,10 +29,10 @@ In Claude Code:
 
 Then ask, for example:
 
-- When was Wesley's last performance review?
-- What were Wesley's strengths and goals in his last review?
+- When was Otis's last performance review?
+- What were Otis's strengths and goals in his last review?
 - Which performance reviews are due in the coming weeks?
-- Who does Wesley report to, and when did he start?
+- Who does Otis report to, and when did he start?
 
 ## Data
 

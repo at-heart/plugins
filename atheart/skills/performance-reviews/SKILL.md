@@ -65,7 +65,7 @@ When `list_team` returns nothing for a name, look the name up with `list_employe
 
 ## When several people match
 
-The name searches match on a part of a name, so "Martin" can return several employees. List them with their job titles and ask which one is meant before answering. Never pick one.
+The name searches match on a part of a name, so "Rosa" can return several employees. List them with their job titles and ask which one is meant before answering. Never pick one.
 
 ## What is not available
 
