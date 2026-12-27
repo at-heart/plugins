@@ -22,11 +22,11 @@ Start with the summary for a review that was held, and with the guide when the u
 
 ## When the setup is not finished
 
-`get_connected_account` returns `onboarding`, with `employeeImport` and `performanceReviews`, each `true` once that step is done, and `workspaceUrl`.
+`get_connected_account` returns `onboarding`, with `employeeImport` and `performanceReviews`, each `true` once that step is done.
 
 - While `employeeImport` is `false`, At Heart only holds what Slack or Microsoft provided: names and contact details. Job titles, start dates, birthdates and contracts are missing for everyone.
 - While `performanceReviews` is `false`, no performance review is planned, so a list of reviews is empty.
-- When the user asks about something an open step would provide, say what At Heart cannot answer yet and urge them to continue the setup in the workspace, with `workspaceUrl` as the link. An owner or an admin can do that; tell a manager to ask one of them.
+- When the user asks about something an open step would provide, say what At Heart cannot answer yet and urge them to continue the setup in the workspace at https://atheart.co/home. An owner or an admin can do that; tell a manager to ask one of them.
 - When both are `true`, do not suggest any setup.
 
 Answer in the language `get_connected_account` returns as `locale`, unless the user writes in another.
