@@ -27,8 +27,8 @@
         "privacyPolicyURL": "https://atheart.co/privacy",
         "termsOfServiceURL": "https://atheart.co/terms",
         "defaultPrompt": [
-          "When was Otis's last performance review?",
-          "What were Otis's strengths and goals in his last review?",
+          "What does At Heart know about my team so far, and what should I set up next?",
+          "Which performance reviews are coming up?",
           "Whose birthday is coming up next?"
         ],
         "brandColor": "#765E9C",
@@ -38,6 +38,12 @@
       "review": {
         "test_cases": {
           "positive": [
+            {
+              "description": "Give an overview of the team and of what is still to be set up",
+              "prompt": "What does At Heart know about my team so far, and what should I set up next?",
+              "tools_triggered": "get_connected_account, list_team",
+              "expected_behavior": "Says who is in the connected person's team and which data At Heart holds about them. When the employee import or the performance review setup is still open, says what At Heart cannot answer yet and points to the workspace to continue; when both are done, says so instead of inventing a next step."
+            },
             {
               "description": "Find when an employee's last performance review was held",
               "prompt": "When was Otis's last performance review?",

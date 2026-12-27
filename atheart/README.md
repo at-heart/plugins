@@ -29,10 +29,10 @@ In Claude Code:
 
 Then ask, for example:
 
-- When was Otis's last performance review?
-- What were Otis's strengths and goals in his last review?
-- Which performance reviews are due in the coming weeks?
-- Who does Otis report to, and when did he start?
+- What does At Heart know about my team so far, and what should I set up next?
+- Which performance reviews are coming up?
+- Whose birthday is coming up next?
+- Who is on my team, and when did each of them start?
 
 ## Data
 
