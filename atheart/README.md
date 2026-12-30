@@ -8,7 +8,7 @@ The plugin connects your assistant to your At Heart account. It can:
 
 - read what At Heart holds about the employees in your team: name, contact details, job title, department, manager, start date, contract, salary, birthdate and more;
 - look up any employee of your organization by name, with their job title and manager;
-- list performance reviews: who a review is about, its status, its due date and its meeting date;
+- list performance reviews, including the next one of employees who have none open: who a review is about, its status, its due date and the day it takes place, which is an estimate until the meeting is planned;
 - read a review's progress: who attends, who was asked for feedback and who gave it, and when each step was taken;
 - read what a review holds: its summary, its guide with the strengths, areas for improvement, scores and goals, and the feedback forms its reviewers submitted.
 
