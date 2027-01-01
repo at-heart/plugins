@@ -72,7 +72,7 @@
               "description": "Handle no visible review",
               "prompt": "When was Leona's last performance review?",
               "tools_triggered": "list_performance_reviews",
-              "expected_behavior": "Says that no performance review visible to this account exists in At Heart for Leona, without claiming that Leona never had one."
+              "expected_behavior": "Says that no performance review of Leona that was held is visible to this account in At Heart, without claiming that Leona never had one. When her next review is listed as upcoming, its proposed date is not reported as a held or planned review."
             }
           ],
           "negative": [
